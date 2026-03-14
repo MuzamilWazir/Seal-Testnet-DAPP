@@ -5,8 +5,8 @@ import { encryptMessage } from "@/lib/encrypt";
 import { addToHistory } from "@/lib/history";
 import { useCurrentAccount } from "@mysten/dapp-kit";
 
-const PACKAGE_ID = "0x7d826d422fa292d80f22dc5b61ee2bc34212fc564130047770530aa5cb480b40";
-const OBJECT_ID  = "0x475c3682d5c63007c58b57d33d55879348e84244e821bb7220f193c66344f1a4";
+const PACKAGE_ID = process.env.NEXT_PUBLIC_SEAL_PACKAGE_ID || "0x7d826d422fa292d80f22dc5b61ee2bc34212fc564130047770530aa5cb480b40";
+const OBJECT_ID = process.env.NEXT_PUBLIC_SEAL_POLICY_OBJECT_ID || "0x475c3682d5c63007c58b57d33d55879348e84244e821bb7220f193c66344f1a4";
 
 export default function EncryptForm() {
   const [message,   setMessage]   = useState("");
